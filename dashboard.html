@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issues Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<nav>
+    <h2>Campus Connect</h2>
+
+
+<div class="menu">
+    <a href="index.html">Home</a>
+    <a href="report.html">Report Issue</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+</div>
+
+
+</nav>
+
+<div class="container">
+
+```
+<div class="banner">
+    <h1>📋 Issues Dashboard</h1>
+    <p>Track all reported campus issues.</p>
+</div>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <h2 id="totalIssue">0</h2>
+        <p>Total Issues</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="pendingCount">0</h2>
+        <p>Pending</p>
+    </div>
+
+</div>
+
+<div class="cards" id="issueContainer">
+
+</div>
+```
+
+</div>
+
+<script>
+
+let issues = JSON.parse(localStorage.getItem("issues")) || [];
+
+let container = document.getElementById("issueContainer");
+
+document.getElementById("totalIssue").innerText = issues.length;
+
+document.getElementById("pendingCount").innerText =
+issues.filter(issue => issue.status === "Pending").length;
+
+if (issues.length === 0) {
+
+    container.innerHTML = `
+    <div class="card">
+        <h3>No Issues Found</h3>
+        <p>Submit an issue from Report Page.</p>
+    </div>
+    `;
+
+} else {
+
+    issues.forEach((issue, index) => {
+
+        container.innerHTML += `
+        <div class="card">
+
+            <h3>${issue.type}</h3>
+
+            <p><strong>Student:</strong> ${issue.name}</p>
+
+            <p><strong>Room:</strong> ${issue.room}</p>
+
+            <p><strong>Description:</strong> ${issue.description}</p>
+
+            <span class="pending">${issue.status}</span>
+
+            <br><br>
+
+            <a href="issue-details.html?id=${index}" class="details-btn">
+                View Details
+            </a>
+
+        </div>
+        `;
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

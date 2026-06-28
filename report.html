@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Issue Portal</title>
+
+<link rel="stylesheet" href="report.css">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">Campus<span>Connect</span></div>
+
+    <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Signup</a>
+        <a href="report.html">Report Issue</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+    </div>
+</nav>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left-section">
+
+        <h1>Campus Issue Portal</h1>
+
+        <p>
+            Report hostel, internet, electricity, water and maintenance
+            issues quickly. Track complaint progress and help improve
+            campus facilities through one smart platform.
+        </p>
+
+        <img src="p.png" alt="Campus Image">
+
+    </div>
+
+    <!-- RIGHT SIDE FORM -->
+    <div class="form-box">
+
+        <h2>📝 Report Issue</h2>
+
+        <form>
+
+            <div class="form-group">
+                <label>Student Name</label>
+                <input type="text" id="studentName" placeholder="Enter Student Name">
+            </div>
+
+            <div class="form-group">
+                <label>Room Number</label>
+                <input type="text" id="roomNumber" placeholder="Enter Room Number">
+            </div>
+
+            <div class="form-group">
+                <label>Issue Type</label>
+
+                <select id="issueType">
+                    <option>Select Issue</option>
+                    <option>Water</option>
+                    <option>Electricity</option>
+                    <option>Internet</option>
+                    <option>Kitchen</option>
+                    <option>Cleaning</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Issue Description</label>
+
+                <textarea id="description" placeholder="Describe your issue"></textarea>
+            </div>
+
+            <button type="submit">
+                🚀 Submit Issue
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Campus Connect | All Rights Reserved
+</footer>
+<script>
+    
+document.querySelector("form").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let issue = {
+        name: document.getElementById("studentName").value,
+        room: document.getElementById("roomNumber").value,
+        type: document.getElementById("issueType").value,
+        description: document.getElementById("description").value,
+        status: "Pending"
+    };
+
+    let issues = JSON.parse(localStorage.getItem("issues")) || [];
+
+    issues.push(issue);
+
+    localStorage.setItem("issues", JSON.stringify(issues));
+
+    alert("Issue Submitted Successfully!");
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>

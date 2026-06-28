@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issue Details</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#02153a;
+    color:white;
+    min-height:100vh;
+}
+
+nav{
+    background:white;
+    padding:25px 60px;
+    display:flex;
+    justify-content:flex-end;
+    gap:40px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#1e3557;
+    font-size:18px;
+    font-weight:600;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+.hero{
+    background:linear-gradient(90deg,#2563eb,#06b6d4);
+    border-radius:25px;
+    padding:50px;
+    margin-bottom:30px;
+}
+
+.hero h1{
+    font-size:50px;
+}
+
+.hero p{
+    margin-top:10px;
+    font-size:20px;
+}
+
+.card{
+    background:#1e2d4a;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+.detail{
+    margin-bottom:20px;
+    font-size:22px;
+}
+
+.detail strong{
+    color:#38bdf8;
+}
+
+.status{
+    color:orange;
+    font-weight:bold;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:15px 30px;
+    background:linear-gradient(90deg,#2563eb,#06b6d4);
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+footer{
+    background:#0f172a;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+@media(max-width:768px){
+    .hero h1{
+        font-size:35px;
+    }
+
+    .detail{
+        font-size:18px;
+    }
+
+    nav{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="report.html">Report Issue</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+</nav>
+
+<div class="container">
+
+    <div class="hero">
+        <h1>📋 Issue Details</h1>
+        <p>Complete information about reported issue</p>
+    </div>
+
+    <div class="card">
+
+        <div class="detail">
+            <strong>Student Name:</strong>
+            <span id="name"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Room Number:</strong>
+            <span id="room"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Category:</strong>
+            <span id="category"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Description:</strong>
+            <span id="description"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Status:</strong>
+            <span class="status" id="status"></span>
+        </div>
+
+        <a href="dashboard.html" class="btn">
+            ← Back To Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Campus Issue Management System
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const issueId = params.get("id");
+
+const issues = JSON.parse(localStorage.getItem("issues")) || [];
+
+if(issueId !== null && issues[issueId]){
+
+    const issue = issues[issueId];
+
+    document.getElementById("name").textContent =
+        issue.name || issue.student || "N/A";
+
+    document.getElementById("room").textContent =
+        issue.room || "N/A";
+
+    document.getElementById("category").textContent =
+        issue.category || "N/A";
+
+    document.getElementById("description").textContent =
+        issue.description || "N/A";
+
+    document.getElementById("status").textContent =
+        issue.status || "Pending";
+
+}else{
+
+    document.querySelector(".card").innerHTML =
+    "<h2>Issue Not Found</h2><br><a href='dashboard.html' class='btn'>Back To Dashboard</a>";
+}
+</script>
+
+</body>
+</html>
