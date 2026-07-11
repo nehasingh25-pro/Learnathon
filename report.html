@@ -1,97 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Campus Issue Portal</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Connect | Report Issue</title>
 
-<link rel="stylesheet" href="report.css">
-
+    <link rel="stylesheet" href="report.css">
 </head>
+
 <body>
 
-<!-- NAVBAR -->
-<nav>
-    <div class="logo">Campus<span>Connect</span></div>
+    <!-- Navbar -->
 
-    <div class="menu">
-        <a href="index.html">Home</a>
-        <a href="login.html">Login</a>
-        <a href="signup.html">Signup</a>
-        <a href="report.html">Report Issue</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="profile.html">Profile</a>
-    </div>
-</nav>
+    <nav>
 
-<!-- MAIN CONTAINER -->
-<div class="container">
+        <div class="logo">
+            Campus<span>Connect</span>
+        </div>
 
-    <!-- LEFT SIDE -->
-    <div class="left-section">
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="signup.html">signup</a>
+            <a href="profile.html">Profile</a>
+            <a href="report.html">Report</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
 
-        <h1>Campus Issue Portal</h1>
+    </nav>
 
-        <p>
-            Report hostel, internet, electricity, water and maintenance
-            issues quickly. Track complaint progress and help improve
-            campus facilities through one smart platform.
-        </p>
 
-        <img src="p.png" alt="Campus Image">
+    <!-- Main Section -->
 
-    </div>
+    <section class="container">
 
-    <!-- RIGHT SIDE FORM -->
-    <div class="form-box">
+        <!-- Left Side -->
 
-        <h2>📝 Report Issue</h2>
+        <div class="left-section">
 
-        <form>
+            <h1>Report Campus Issues Easily</h1>
 
-            <div class="form-group">
-                <label>Student Name</label>
-                <input type="text" id="studentName" placeholder="Enter Student Name">
-            </div>
+            <p>
+                Report hostel, internet, electricity, water, cleaning and
+                maintenance issues quickly. Your complaint will help improve
+                campus facilities and create a better environment for everyone.
+            </p>
 
-            <div class="form-group">
-                <label>Room Number</label>
-                <input type="text" id="roomNumber" placeholder="Enter Room Number">
-            </div>
+            <!-- <img src="p.png" alt="Campus Connect"> -->
 
-            <div class="form-group">
-                <label>Issue Type</label>
+        </div>
 
-                <select id="issueType">
-                    <option>Select Issue</option>
-                    <option>Water</option>
-                    <option>Electricity</option>
-                    <option>Internet</option>
-                    <option>Kitchen</option>
-                    <option>Cleaning</option>
-                </select>
-            </div>
 
-            <div class="form-group">
-                <label>Issue Description</label>
+        <!-- Right Side -->
 
-                <textarea id="description" placeholder="Describe your issue"></textarea>
-            </div>
+        <div class="form-box">
 
-            <button type="submit">
-                🚀 Submit Issue
-            </button>
+            <h2>📝 Report Issue</h2>
 
-        </form>
+            <form id="issueForm">
 
-    </div>
+                <div class="form-group">
 
-</div>
+                    <label for="studentName">Student Name</label>
 
-<!-- FOOTER -->
-<footer>
-    © 2026 Campus Connect | All Rights Reserved
-</footer>
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter your name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="roomNumber">Room Number</label>
+
+                    <input
+                        type="text"
+                        id="roomNumber"
+                        placeholder="Enter room number"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="issueType">Issue Type</label>
+
+                    <select id="issueType" required>
+
+                        <option value="">Select Issue</option>
+
+                        <option>Water</option>
+
+                        <option>Electricity</option>
+
+                        <option>Internet</option>
+
+                        <option>Kitchen</option>
+
+                        <option>Cleaning</option>
+
+                        <option>Hostel</option>
+
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="description">Issue Description</label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Describe your issue..."
+                        required></textarea>
+
+                </div>
+
+
+                <button type="submit" id="submitbtn">
+
+                    🚀 Submit Issue </button>
+
+                <button type="Next" id="nextbtn" onclick="goToDashboard()">Next </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>© 2026 Campus Connect | All Rights Reserved</p>
+
+    </footer>
+
+</body>
+</html> 
+
+
 <script>
     
 document.querySelector("form").addEventListener("submit", function(e){
@@ -116,6 +172,14 @@ document.querySelector("form").addEventListener("submit", function(e){
 
     this.reset();
 });
+
+function goToDashboard() {
+
+    window.location.href = "dashboard.html";
+
+}
+
+
 </script>
 
 </body>

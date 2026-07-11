@@ -6,131 +6,159 @@
 <title>Student Profile</title>
 
 <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial, sans-serif;
+    font-family:'Poppins',sans-serif;
 }
 
 body{
-    background:#344154;
+    background:#e8faf6;
+    min-height:100vh;
     display:flex;
     flex-direction:column;
-    min-height:100vh;
 }
 
-/* Navbar */
+/* ================= HEADER ================= */
+
+header{
+    background:#ffffff;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 3px 15px rgba(0,0,0,.08);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+    color:#0f172a;
+}
+
+.logo span{
+    color:#14b8a6;
+}
 
 nav{
-    background:#2c3e50;
-    padding:22px;
-    text-align:center;
-    box-shadow:0 3px 10px rgba(0,0,0,.2);
+    display:flex;
+    gap:25px;
 }
 
 nav a{
-    color:white;
     text-decoration:none;
-    margin:0 25px;
-    font-size:22px;
-    font-weight:bold;
+    color:#334155;
+    font-size:17px;
+    font-weight:600;
     transition:.3s;
 }
 
 nav a:hover{
-    color:#f1c40f;
+    color:#14b8a6;
 }
 
-/* Center Card */
+/* ================= PROFILE ================= */
 
 .container{
     flex:1;
     display:flex;
     justify-content:center;
     align-items:center;
+    padding:40px;
 }
-
-/* Profile Card */
 
 .profile{
     width:450px;
-    background:rgb(107, 115, 126);
+    background:white;
     border-radius:20px;
     padding:40px;
-    text-align:left;
-    border-top:8px solid #3498db;
-    box-shadow:0 12px 30px rgba(0,0,0,.2);
-    transition:.4s;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+    transition:.3s;
 }
 
 .profile:hover{
-    transform:translateY(-12px) scale(1.05);
-    box-shadow:0 20px 40px rgba(0,0,0,.3);
+    transform:translateY(-8px);
 }
-
-/* Emoji */
 
 .icon{
     font-size:70px;
     text-align:center;
-    margin-bottom:10px;
 }
 
-/* Heading */
-
-h1{
+.profile h1{
     text-align:center;
-    color:#2c3e50;
-    margin-bottom:30px;
-    font-size:40px;
-    transition:.3s;
+    margin:20px 0 30px;
+    color:#0f172a;
 }
-
-.profile:hover h1{
-    color:#3498db;
-}
-
-/* Details */
 
 .info{
-    font-size:22px;
-    margin:20px 0;
-    transition:.3s;
+    background:#f8fafc;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:18px;
+    font-size:18px;
+    border-left:5px solid #14b8a6;
 }
 
-.profile:hover .info{
-    transform:translateX(8px);
+.info strong{
+    color:#14b8a6;
 }
 
-strong{
-    color:#2c3e50;
-}
-
-/* Footer */
+/* ================= FOOTER ================= */
 
 footer{
-    background:#2c3e50;
-    color:white;
+    background:white;
     text-align:center;
     padding:20px;
-    font-size:18px;
+    box-shadow:0 -2px 10px rgba(0,0,0,.05);
 }
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    gap:15px;
+}
+
+nav{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.profile{
+    width:100%;
+}
+
+}
+
 </style>
 
 </head>
+
 <body>
 
-<nav>
+<header>
 
-            <a href="index.html">Home</a>
-            <a href="login.html">Login</a>
-            <a href="signup.html">Signup</a>
-            <a href="report.html">Report Issue</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="profile.html">Profile</a>
-    
-</nav>
+    <div class="logo">
+        Campus<span>Connect</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="signup.html">signup</a>
+        <a href="profile.html">Profile</a>
+        <a href="report.html">Report</a>
+        <a href="dashboard.html">Dashboard</a>
+        
+    </nav>
+
+</header>
 
 <div class="container">
 
@@ -140,21 +168,43 @@ footer{
 
         <h1>Student Profile</h1>
 
-        <p class="info"><strong>Name:</strong> Neha Singh</p>
+        <p class="info"><strong>Name:</strong> <span id="name"></span></p>
 
-        <p class="info"><strong>Email:</strong> neha@gmail.com</p>
+        <p class="info"><strong>Email:</strong> <span id="email"></span></p>
 
-        <p class="info"><strong>Room Number:</strong> 101</p>
+        <p class="info"><strong>Room Number:</strong> <span id="room"></span></p>
 
-        <p class="info"><strong>Department:</strong> Computer Science</p>
+        <p class="info"><strong>Department:</strong> <span id="department"></span></p>
 
     </div>
 
 </div>
 
 <footer>
-  © 2026 Campus Issue Management System
+    © 2026 Campus Connect | All Rights Reserved
 </footer>
-<script src="script.js"></script>
+
+<script>
+
+let user = JSON.parse(localStorage.getItem("user"));
+
+if(user){
+
+    document.getElementById("name").textContent = user.name;
+    document.getElementById("email").textContent = user.email;
+    document.getElementById("room").textContent = user.room;
+    document.getElementById("department").textContent = user.department;
+
+}else{
+
+    document.getElementById("name").textContent = "Not Available";
+    document.getElementById("email").textContent = "Not Available";
+    document.getElementById("room").textContent = "Not Available";
+    document.getElementById("department").textContent = "Not Available";
+
+}
+
+</script>
+
 </body>
 </html>

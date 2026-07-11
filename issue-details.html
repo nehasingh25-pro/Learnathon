@@ -6,197 +6,348 @@
 <title>Issue Details</title>
 
 <style>
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
+    font-family:'Poppins',sans-serif;
 }
 
 body{
-    background:#02153a;
-    color:white;
+    background:#e8faf6;
+    color:#1e293b;
     min-height:100vh;
 }
 
-nav{
+/* ================= HEADER ================= */
+
+header{
     background:white;
-    padding:25px 60px;
+    padding:20px 8%;
     display:flex;
-    justify-content:flex-end;
-    gap:40px;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 15px rgba(0,0,0,.08);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+    color:#0f172a;
+}
+
+.logo span{
+    color:#14b8a6;
+}
+
+nav{
+    display:flex;
+    gap:25px;
 }
 
 nav a{
     text-decoration:none;
-    color:#1e3557;
-    font-size:18px;
+    color:#334155;
     font-weight:600;
+    transition:.3s;
 }
+
+nav a:hover{
+    color:#14b8a6;
+}
+
+
+/* ================= CONTAINER ================= */
 
 .container{
     width:90%;
-    max-width:1200px;
+    max-width:1000px;
     margin:40px auto;
 }
 
+
+/* ================= HERO ================= */
+
 .hero{
-    background:linear-gradient(90deg,#2563eb,#06b6d4);
-    border-radius:25px;
-    padding:50px;
+    background:linear-gradient(135deg,#14b8a6,#2dd4bf);
+    color:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
     margin-bottom:30px;
+    box-shadow:0 10px 20px rgba(20,184,166,.3);
 }
 
 .hero h1{
-    font-size:50px;
+    font-size:42px;
+    margin-bottom:10px;
 }
 
 .hero p{
-    margin-top:10px;
-    font-size:20px;
+    font-size:18px;
 }
+
+
+/* ================= CARD ================= */
 
 .card{
-    background:#1e2d4a;
+    background:white;
     border-radius:20px;
-    padding:40px;
-    box-shadow:0 10px 25px rgba(0,0,0,.3);
+    padding:35px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
 }
+
 
 .detail{
-    margin-bottom:20px;
-    font-size:22px;
+    background:#f8fafc;
+    padding:15px;
+    margin-bottom:18px;
+    border-left:5px solid #14b8a6;
+    border-radius:10px;
+    font-size:18px;
 }
+
 
 .detail strong{
-    color:#38bdf8;
+    color:#14b8a6;
 }
 
+
 .status{
-    color:orange;
+    color:#f59e0b;
     font-weight:bold;
 }
+
+
+/* ================= BUTTON ================= */
+
+.button-box{
+    text-align:center;
+}
+
 
 .btn{
     display:inline-block;
     margin-top:20px;
-    padding:15px 30px;
-    background:linear-gradient(90deg,#2563eb,#06b6d4);
+    padding:14px 28px;
+    background:#14b8a6;
     color:white;
     text-decoration:none;
     border-radius:10px;
-    font-weight:bold;
+    font-weight:600;
+    transition:.3s;
 }
+
+
+.btn:hover{
+    background:#0f766e;
+}
+
+
+/* ================= FOOTER ================= */
 
 footer{
-    background:#0f172a;
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:white;
     text-align:center;
     padding:20px;
-    margin-top:40px;
+    box-shadow:0 -2px 10px rgba(0,0,0,.08);
 }
+
+
+/* ================= RESPONSIVE ================= */
 
 @media(max-width:768px){
-    .hero h1{
-        font-size:35px;
-    }
 
-    .detail{
-        font-size:18px;
-    }
-
-    nav{
-        justify-content:center;
-        flex-wrap:wrap;
-    }
+header{
+    flex-direction:column;
+    gap:15px;
 }
+
+nav{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.hero h1{
+    font-size:30px;
+}
+
+.detail{
+    font-size:16px;
+}
+
+}
+
 </style>
+
 </head>
+
+
 <body>
 
+
+<header>
+
+<div class="logo">
+Campus<span>Connect</span>
+</div>
+
+
 <nav>
-    <a href="index.html">Home</a>
-    <a href="report.html">Report Issue</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="profile.html">Profile</a>
+<a href="index.html">Home</a>
+<a href="signup.html">signup</a>
+<a href="report.html">Report</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="profile.html">Profile</a>
 </nav>
+
+</header>
+
+
 
 <div class="container">
 
-    <div class="hero">
-        <h1>📋 Issue Details</h1>
-        <p>Complete information about reported issue</p>
-    </div>
 
-    <div class="card">
+<div class="hero">
 
-        <div class="detail">
-            <strong>Student Name:</strong>
-            <span id="name"></span>
-        </div>
+<h1>📋 Issue Details</h1>
 
-        <div class="detail">
-            <strong>Room Number:</strong>
-            <span id="room"></span>
-        </div>
-
-        <div class="detail">
-            <strong>Category:</strong>
-            <span id="category"></span>
-        </div>
-
-        <div class="detail">
-            <strong>Description:</strong>
-            <span id="description"></span>
-        </div>
-
-        <div class="detail">
-            <strong>Status:</strong>
-            <span class="status" id="status"></span>
-        </div>
-
-        <a href="dashboard.html" class="btn">
-            ← Back To Dashboard
-        </a>
-
-    </div>
+<p>Complete information about the reported campus issue.</p>
 
 </div>
 
+
+
+<div class="card">
+
+
+<div class="detail">
+<strong>Student Name:</strong>
+<span id="name"></span>
+</div>
+
+
+<div class="detail">
+<strong>Room Number:</strong>
+<span id="room"></span>
+</div>
+
+
+<div class="detail">
+<strong>Category:</strong>
+<span id="category"></span>
+</div>
+
+
+<div class="detail">
+<strong>Description:</strong>
+<span id="description"></span>
+</div>
+
+
+<div class="detail">
+<strong>Status:</strong>
+<span class="status" id="status"></span>
+</div>
+
+
+
+<div class="button-box">
+
+<a href="dashboard.html" class="btn">
+← Back To Dashboard
+</a>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
 <footer>
-    © 2026 Campus Issue Management System
+
+© 2026 Campus Connect | All Rights Reserved
+
 </footer>
 
+
+
+
 <script>
+
+
 const params = new URLSearchParams(window.location.search);
+
 const issueId = params.get("id");
+
 
 const issues = JSON.parse(localStorage.getItem("issues")) || [];
 
+
+
 if(issueId !== null && issues[issueId]){
 
-    const issue = issues[issueId];
 
-    document.getElementById("name").textContent =
-        issue.name || issue.student || "N/A";
+const issue = issues[issueId];
 
-    document.getElementById("room").textContent =
-        issue.room || "N/A";
 
-    document.getElementById("category").textContent =
-        issue.category || "N/A";
+document.getElementById("name").textContent =
+issue.name || "N/A";
 
-    document.getElementById("description").textContent =
-        issue.description || "N/A";
 
-    document.getElementById("status").textContent =
-        issue.status || "Pending";
+document.getElementById("room").textContent =
+issue.room || "N/A";
 
-}else{
 
-    document.querySelector(".card").innerHTML =
-    "<h2>Issue Not Found</h2><br><a href='dashboard.html' class='btn'>Back To Dashboard</a>";
+document.getElementById("category").textContent =
+issue.type || issue.category || "N/A";
+
+
+document.getElementById("description").textContent =
+issue.description || "N/A";
+
+
+document.getElementById("status").textContent =
+issue.status || "Pending";
+
+
+
 }
+
+else{
+
+
+document.querySelector(".card").innerHTML = `
+
+<h2>Issue Not Found</h2>
+
+<br>
+
+<div class="button-box">
+
+<a href="dashboard.html" class="btn">
+Back To Dashboard
+</a>
+
+</div>
+
+`;
+
+}
+
+
 </script>
+
 
 </body>
 </html>

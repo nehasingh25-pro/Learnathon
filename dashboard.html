@@ -1,56 +1,79 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Issues Dashboard</title>
-<link rel="stylesheet" href="dashboard.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Connect | Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
 
-<nav>
-    <h2>Campus Connect</h2>
+    <!-- Header -->
+    <header>
 
+        <div class="logo">
+            Campus<span>Connect</span>
+        </div>
 
-<div class="menu">
-    <a href="index.html">Home</a>
-    <a href="report.html">Report Issue</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="profile.html">Profile</a>
-</div>
+        <nav>
+            <a href="index.html">Home</a>
+             <a href="signup.html">signup</a>
+            <a href="profile.html">Profile</a>
+            <a href="report.html">Report</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            
+           
+        </nav>
 
+    </header>
 
-</nav>
+    <!-- Main Container -->
+    <div class="container">
 
-<div class="container">
+        <!-- Banner -->
+        <div class="banner">
+            <h1>📋 Campus Issues Dashboard</h1>
+            <p>Track all reported campus issues and monitor their status.</p>
+        </div>
 
-```
-<div class="banner">
-    <h1>📋 Issues Dashboard</h1>
-    <p>Track all reported campus issues.</p>
-</div>
+        <!-- Statistics -->
+        <div class="stats">
 
-<div class="stats">
+            <div class="stat-card">
+                <h2 id="totalIssue">0</h2>
+                <p>Total Issues</p>
+            </div>
 
-    <div class="stat-card">
-        <h2 id="totalIssue">0</h2>
-        <p>Total Issues</p>
+            <div class="stat-card">
+                <h2 id="pendingCount">0</h2>
+                <p>Pending Issues</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="progressCount">0</h2>
+                <p>In Progress</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="resolvedCount">0</h2>
+                <p>Resolved</p>
+            </div>
+
+        </div>
+
+        <!-- Complaint Cards -->
+        <div class="cards" id="issueContainer">
+
+        </div>
+
     </div>
 
-    <div class="stat-card">
-        <h2 id="pendingCount">0</h2>
-        <p>Pending</p>
-    </div>
+    <!-- Footer -->
+    <footer>
+        © 2026 Campus Connect | All Rights Reserved
+    </footer>
 
-</div>
-
-<div class="cards" id="issueContainer">
-
-</div>
-```
-
-</div>
+    
 
 <script>
 
@@ -58,25 +81,48 @@ let issues = JSON.parse(localStorage.getItem("issues")) || [];
 
 let container = document.getElementById("issueContainer");
 
-document.getElementById("totalIssue").innerText = issues.length;
 
-document.getElementById("pendingCount").innerText =
-issues.filter(issue => issue.status === "Pending").length;
+// Count update function
+function updateCount(){
 
-if (issues.length === 0) {
+    document.getElementById("totalIssue").innerText = issues.length;
 
-    container.innerHTML = `
-    <div class="card">
-        <h3>No Issues Found</h3>
-        <p>Submit an issue from Report Page.</p>
-    </div>
-    `;
+    document.getElementById("pendingCount").innerText =
+    issues.filter(issue => issue.status === "Pending").length;
 
-} else {
 
-    issues.forEach((issue, index) => {
+    document.getElementById("progressCount").innerText =
+    issues.filter(issue => issue.status === "In Progress").length;
+
+
+    document.getElementById("resolvedCount").innerText =
+    issues.filter(issue => issue.status === "Resolved").length;
+
+}
+
+
+// Display Issues
+function displayIssues(){
+
+    container.innerHTML = "";
+
+    if(issues.length === 0){
+
+        container.innerHTML = `
+        <div class="card">
+            <h3>No Issues Found</h3>
+            <p>Submit an issue from the Report page.</p>
+        </div>
+        `;
+
+    }
+    else{
+
+        issues.forEach((issue,index)=>{
+
 
         container.innerHTML += `
+
         <div class="card">
 
             <h3>${issue.type}</h3>
@@ -87,22 +133,118 @@ if (issues.length === 0) {
 
             <p><strong>Description:</strong> ${issue.description}</p>
 
-            <span class="pending">${issue.status}</span>
+            <p><strong>Date:</strong> ${issue.date}</p>
+
+
+            <p>
+            <strong>Status:</strong> 
+            <span>${issue.status}</span>
+            </p>
+
+
+            <select onchange="changeStatus(${index},this.value)">
+
+                <option value="Pending" 
+                ${issue.status=="Pending"?"selected":""}>
+                Pending
+                </option>
+
+
+                <option value="In Progress"
+                ${issue.status=="In Progress"?"selected":""}>
+                In Progress
+                </option>
+
+
+                <option value="Resolved"
+                ${issue.status=="Resolved"?"selected":""}>
+                Resolved
+                </option>
+
+            </select>
+
+
 
             <br><br>
 
-            <a href="issue-details.html?id=${index}" class="details-btn">
+
+            <a href="issue-details.html?id=${index}" 
+            class="details-btn">
                 View Details
             </a>
 
+
+
+            <button class="delete-btn" 
+            onclick="deleteIssue(${index})">
+                Delete
+            </button>
+
+
         </div>
+
         `;
 
-    });
+
+        });
+
+    }
 
 }
 
-</script>
 
+// Status Change Function
+
+function changeStatus(index,newStatus){
+
+    issues[index].status = newStatus;
+
+    localStorage.setItem(
+        "issues",
+        JSON.stringify(issues)
+    );
+
+
+    updateCount();
+
+    displayIssues();
+
+}
+
+
+
+// Delete Issue
+
+function deleteIssue(index){
+
+    if(confirm("Delete this issue?")){
+
+
+        issues.splice(index,1);
+
+
+        localStorage.setItem(
+            "issues",
+            JSON.stringify(issues)
+        );
+
+
+        updateCount();
+
+        displayIssues();
+
+
+    }
+
+}
+
+
+
+updateCount();
+
+displayIssues();
+
+
+</script>
 </body>
 </html>
